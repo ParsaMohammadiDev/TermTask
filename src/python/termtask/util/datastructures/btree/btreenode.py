@@ -8,6 +8,19 @@ class BTreeNode:
         self.children = []
         self.size = 0
 
+    def search(self, key : any) -> tuple[BTreeNode | None, int]:
+        i = 0
+        while i < self.size and self.keys[i] < key:
+            i += 1
+
+        if i < self.size and key == self.keys[i]:
+            return self, i
+
+        if self.is_leaf:
+            return None, -1
+
+        return self.children[i].search(key)
+
     def split_child(self, child_index : int, child : BTreeNode) -> None:
         median_index = child.size // 2
         median = child.keys[median_index]
@@ -64,3 +77,9 @@ class BTreeNode:
 
     def is_full(self) -> bool:
         return self.size == 2 * self.order - 1
+
+    def __getitem__(self, item):
+        if item < 0 or item >= self.size:
+            raise IndexError
+
+        return self.keys[item]
