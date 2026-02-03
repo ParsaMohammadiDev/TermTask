@@ -6,10 +6,6 @@ class BTree:
         self.order = order
         self.root = BTreeNode(order)
 
-    def search(self, key : any) -> Any | None:
-        node, key_index = self.root.search(key)
-        return -1 if node is None else node[key_index]
-
     def insert(self, key : any) -> None:
         if self.root.is_full():
             self._split_root()
@@ -21,3 +17,15 @@ class BTree:
         new_root.children.append(self.root)
         new_root.split_child(0, self.root)
         self.root = new_root
+
+    def search(self, key : any) -> Any | None:
+        node, key_index = self.root.search(key)
+        return -1 if node is None else node[key_index]
+
+    def delete(self, key : any) -> None:
+        self.root.delete(key)
+        if len(self.root) == 0 and not self.root.is_leaf:
+            self._shrink_root()
+
+    def _shrink_root(self):
+        self.root = self.root.children[0]

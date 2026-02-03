@@ -18,6 +18,8 @@ class BTreeNode:
         self.keys.append(key)
         j = self.size
         self.size += 1
+
+        # insertion sort
         while j > 0 and self.keys[j] < self.keys[j - 1]:
             self.keys[j], self.keys[j - 1] = self.keys[j - 1], self.keys[j]
             j -= 1
@@ -68,6 +70,7 @@ class BTreeNode:
         if i < self.size and key == self.keys[i]:
             return self, i
 
+        # key not found
         if self.is_leaf:
             return None, -1
 
@@ -87,13 +90,13 @@ class BTreeNode:
             self._delete_key(i)
             return
 
+        # key not found
         if self.is_leaf:
             raise KeyError(key)
 
         self.children[i].delete(key)
         if self.children[i].is_min_keys_violated():
             self._rebalance(i)
-            pass
 
     def _delete_key(self, key_index : int) -> None:
         if self.is_leaf:
@@ -104,17 +107,14 @@ class BTreeNode:
     def _delete_from_leaf(self, key_index : int) -> None:
         self.keys.pop(key_index)
         self.size -= 1
-        if self.is_min_keys_violated():
-            # rebalancing method
-            pass
 
     def _delete_from_internal(self, key_index : int) -> None:
+        # replace with successor
         successor_node = self._find_successor_node(key_index)
         self.keys[key_index] = successor_node.keys[0]
         self.children[key_index + 1].delete(successor_node.keys[0])
         if self.children[key_index + 1].is_min_keys_violated():
             self._rebalance(key_index + 1)
-            pass
 
     def _find_successor_node(self, key_index : int) -> BTreeNode:
         subtree = self.children[key_index + 1]
@@ -132,7 +132,6 @@ class BTreeNode:
             self._borrow_from_right_sibling(child_index)
         else:
             self._merge(child_index)
-            pass
 
     def _merge(self, child_index : int) -> None:
         # merge with left sibling if possible else with right sibling
@@ -182,14 +181,17 @@ class BTreeNode:
         if not child.is_leaf:
             child.children.append(right_sibling.children.pop(0))
 
+    def _is_min_keys_violated(self):
+        return self.size < self.order - 1
+
+    def _can_lend_key(self):
+        return self.size > self.order - 1
+
     def is_full(self) -> bool:
         return self.size == 2 * self.order - 1
 
-    def is_min_keys_violated(self):
-        return self.size < self.order - 1
-
-    def can_lend_key(self):
-        return self.size > self.order - 1
+    def __len__(self) -> int:
+        return self.size
 
     def __getitem__(self, item):
         if item < 0 or item >= self.size:
