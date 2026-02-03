@@ -8,6 +8,78 @@ class BTreeNode:
         self.children = []
         self.size = 0
 
+    def insert_non_full(self, key : any) -> None:
+        if self.is_leaf:
+            self._insert_key(key)
+        else:
+            self._insert_key_in_children(key)
+
+    def _insert_key(self, key : any) -> None:
+        self.keys.append(key)
+        j = self.size
+        self.size += 1
+        while j > 0 and self.keys[j] < self.keys[j - 1]:
+            self.keys[j], self.keys[j - 1] = self.keys[j - 1], self.keys[j]
+            j -= 1
+
+    def _insert_key_in_children(self, key : any) -> None:
+        j = self._find_insert_index(key)
+        insert_child = self.children[j]
+        if insert_child.is_full():
+            self.split_child(j, insert_child)
+            if key > self.keys[j]:
+                j += 1
+                insert_child = self.children[j]
+
+        insert_child.insert_non_full(key)
+
+    def _find_insert_index(self, key : any) -> int:
+        j = self.size - 1
+        while j > -1 and key < self.keys[j]:
+            j -= 1
+
+        j += 1
+        return j
+
+    def split_child(self, child_index : int, child : BTreeNode) -> None:
+        median_index = child.size // 2
+        median = child.keys[median_index]
+        new_child = BTreeNode(child.order, child.is_leaf)
+
+        # split keys
+        new_child.keys = child.keys[median_index + 1:]
+        new_child.size = child.size - median_index - 1
+        child.keys = child.keys[:median_index]
+        child.size = median_index
+
+        # split children
+        if not child.is_leaf:
+            new_child.children = child.children[median_index + 1:]
+            child.children = child.children[:median_index + 1]
+
+        # push median element upward
+        self.keys.insert(child_index, median)
+        self.size += 1
+        self.children.insert(child_index + 1, new_child)
+
+    def search(self, key : any) -> tuple[BTreeNode | None, int]:
+        i = self._find_key_index(key)
+
+        if i < self.size and key == self.keys[i]:
+            return self, i
+
+        if self.is_leaf:
+            return None, -1
+
+        return self.children[i].search(key)
+
+    def _find_key_index(self, key : any) -> int:
+        i = 0
+        while i < self.size and self.keys[i] < key:
+            i += 1
+
+        return i
+
     def delete(self, key : any) -> None:
         i = self._find_key_index(key)
 
@@ -20,7 +92,7 @@ class BTreeNode:
 
         self.children[i].delete(key)
         if self.children[i].is_min_keys_violated():
-            # self._rebalance(i)
+            self._rebalance(i)
             pass
 
     def _delete_key(self, key_index : int) -> None:
@@ -29,13 +101,27 @@ class BTreeNode:
         else:
             self._delete_from_internal(key_index)
 
+    def _delete_from_leaf(self, key_index : int) -> None:
+        self.keys.pop(key_index)
+        self.size -= 1
+        if self.is_min_keys_violated():
+            # rebalancing method
+            pass
+
     def _delete_from_internal(self, key_index : int) -> None:
         successor_node = self._find_successor_node(key_index)
         self.keys[key_index] = successor_node.keys[0]
         self.children[key_index + 1].delete(successor_node.keys[0])
         if self.children[key_index + 1].is_min_keys_violated():
-            # self.rebalance(key_index + 1)
+            self._rebalance(key_index + 1)
             pass
+
+    def _find_successor_node(self, key_index : int) -> BTreeNode:
+        subtree = self.children[key_index + 1]
+        while not subtree.is_leaf:
+            subtree = subtree.children[0]
+
+        return subtree
 
     def _rebalance(self, child_index : int):
         has_left_child = child_index > 0
@@ -45,7 +131,7 @@ class BTreeNode:
         elif has_right_child and self.children[child_index + 1].can_lend_key():
             self._borrow_from_right_sibling(child_index)
         else:
-            # merge
+            self._merge(child_index)
             pass
 
     def _merge(self, child_index : int) -> None:
@@ -95,92 +181,6 @@ class BTreeNode:
 
         if not child.is_leaf:
             child.children.append(right_sibling.children.pop(0))
-
-    def _find_successor_node(self, key_index : int) -> BTreeNode:
-        subtree = self.children[key_index + 1]
-        while not subtree.is_leaf:
-            subtree = subtree.children[0]
-
-        return subtree
-
-    def _delete_from_leaf(self, key_index : int) -> None:
-        self.keys.pop(key_index)
-        self.size -= 1
-        if self.is_min_keys_violated():
-            # rebalancing method
-            pass
-
-    def search(self, key : any) -> tuple[BTreeNode | None, int]:
-        i = self._find_key_index(key)
-
-        if i < self.size and key == self.keys[i]:
-            return self, i
-
-        if self.is_leaf:
-            return None, -1
-
-        return self.children[i].search(key)
-
-    def _find_key_index(self, key : any) -> int:
-        i = 0
-        while i < self.size and self.keys[i] < key:
-            i += 1
-
-        return i
-
-    def split_child(self, child_index : int, child : BTreeNode) -> None:
-        median_index = child.size // 2
-        median = child.keys[median_index]
-        new_child = BTreeNode(child.order, child.is_leaf)
-
-        # split keys
-        new_child.keys = child.keys[median_index + 1:]
-        new_child.size = child.size - median_index - 1
-        child.keys = child.keys[:median_index]
-        child.size = median_index
-
-        # split children
-        if not child.is_leaf:
-            new_child.children = child.children[median_index + 1:]
-            child.children = child.children[:median_index + 1]
-
-        # push median element upward
-        self.keys.insert(child_index, median)
-        self.size += 1
-        self.children.insert(child_index + 1, new_child)
-
-    def insert_non_full(self, key : any) -> None:
-        if self.is_leaf:
-            self._insert_key(key)
-        else:
-            self._insert_key_in_children(key)
-
-    def _insert_key(self, key : any) -> None:
-        self.keys.append(key)
-        j = self.size
-        self.size += 1
-        while j > 0 and self.keys[j] < self.keys[j - 1]:
-            self.keys[j], self.keys[j - 1] = self.keys[j - 1], self.keys[j]
-            j -= 1
-
-    def _find_insert_index(self, key : any) -> int:
-        j = self.size - 1
-        while j > -1 and key < self.keys[j]:
-            j -= 1
-
-        j += 1
-        return j
-
-    def _insert_key_in_children(self, key : any) -> None:
-        j = self._find_insert_index(key)
-        insert_child = self.children[j]
-        if insert_child.is_full():
-            self.split_child(j, insert_child)
-            if key > self.keys[j]:
-                j += 1
-                insert_child = self.children[j]
-
-        insert_child.insert_non_full(key)
 
     def is_full(self) -> bool:
         return self.size == 2 * self.order - 1
