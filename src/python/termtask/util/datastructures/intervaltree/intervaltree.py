@@ -23,6 +23,55 @@ class IntervalTree:
         root.update_max()
         return root
 
+    def delete(self, low : int, high : int) -> None:
+        if self._is_invalid_interval(low, high):
+            raise ValueError('invalid interval')
+
+        if self.root is None:
+            raise ValueError('empty tree')
+
+        self.root = self._delete(self.root, low, high)
+        self.size -= 1
+
+    def _delete(self, root : IntervalTreeNode, low : int, high : int) -> IntervalTreeNode | None:
+        if root is None:
+            return None
+        elif low < root.low:
+            root.left_child = self._delete(root.left_child, low, high)
+        elif low > root.low:
+            root.right_child = self._delete(root.right_child, low, high)
+        elif high != root.high:
+            raise ValueError(f"given interval [{low}, {high}] doesn't exist")
+        else:
+            return self._delete_node(root)
+
+        root.update_max()
+        return root
+
+    def _delete_node(self, root : IntervalTreeNode) -> IntervalTreeNode | None:
+        if not root.left_child and not root.right_child:
+            return None
+        elif not root.left_child:
+            return root.right_child
+        elif not root.right_child:
+            return root.left_child
+
+        successor = self._find_successor(root)
+        root.low = successor.low
+        root.high = successor.high
+        root.key = successor.key
+        root.right_child = self._delete(root.right_child, successor.low, successor.high)
+        root.update_max()
+        return root
+
+    @staticmethod
+    def _find_successor(root : IntervalTreeNode) -> IntervalTreeNode:
+        right_subtree = root.right_child
+        while right_subtree.left_child:
+            right_subtree = right_subtree.left_child
+
+        return right_subtree
+
     @staticmethod
     def _is_invalid_interval(low: int, high: int) -> bool:
         return low > high
