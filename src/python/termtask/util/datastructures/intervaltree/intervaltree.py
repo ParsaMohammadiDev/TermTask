@@ -34,6 +34,7 @@ class IntervalTree:
         self.size -= 1
 
     def _delete(self, root : IntervalTreeNode, low : int, high : int) -> IntervalTreeNode | None:
+        # find the node
         if root is None:
             return None
         elif low < root.low:
@@ -71,6 +72,34 @@ class IntervalTree:
             right_subtree = right_subtree.left_child
 
         return right_subtree
+
+    def find_overlaps(self, low : int, high : int) -> list[tuple[int, int, any]]:
+        if self._is_invalid_interval(low, high):
+            raise ValueError('invalid interval')
+
+        results = []
+        self._find_overlaps(self.root, low, high, results)
+        return results
+
+    def _find_overlaps(self, root : IntervalTreeNode, low : int, high : int, results : list[tuple[int, int, any]]) -> None:
+        if root is None:
+            return
+
+        # check if current node overlaps
+        if self._has_overlap(root.low, root.high, low, high):
+            results.append((low, high, root.key))
+
+        # explore left tree
+        if root.left_child and root.left_child.max >= low:
+            self._find_overlaps(root.left_child, low, high, results)
+
+        # explore right tree
+        if root.right_child and root.low <= high:
+            self._find_overlaps(root.right_child, low, high, results)
+
+    @staticmethod
+    def _has_overlap(low_a : int, high_a : int, low_b : int, high_b: int) -> bool:
+        return low_a <= high_b and low_b <= high_a
 
     @staticmethod
     def _is_invalid_interval(low: int, high: int) -> bool:
