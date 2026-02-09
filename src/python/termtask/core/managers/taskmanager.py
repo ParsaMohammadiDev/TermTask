@@ -21,7 +21,27 @@ class TaskManager:
         self.interval_manager.insert_task(task)
         return request
 
-    def delete_task(self, task_id : int):
+    def delete_task(self, task_id : int) -> None:
         key_task = self.tasks.search(self.task_factory.make_task(task_id))
         self.tasks.delete(key_task)
         self.interval_manager.delete_task(task_id)
+
+    def update_task(self, new_task : Task) -> InsertRequest:
+        key_task = self.tasks.search(new_task)
+        self.interval_manager.delete_task(key_task)
+        request = self._make_insert_request(key_task.task_id, new_task.start_time, new_task.end_time)
+        if request.has_overlap():
+            return request
+
+        # update data
+        key_task.start_time = new_task.start_time
+        key_task.end_time = new_task.end_time
+        key_task.value = new_task.value
+
+        # reinsert in intervals
+        self.interval_manager.insert_task(new_task)
+        return request
+
+    def _make_insert_request(self, task_id : int, start_time : int, end_time : int) -> InsertRequest:
+        overlaps_list = self.interval_manager.get_overlaps(start_time, end_time)
+        return InsertRequest(task_id, overlaps_list)
