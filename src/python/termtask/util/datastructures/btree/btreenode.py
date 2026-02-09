@@ -14,15 +14,16 @@ class BTreeNode:
         else:
             self._insert_key_in_children(key)
 
-    def _insert_key(self, key : any) -> None:
-        self.keys.append(key)
+    def _insert_key(self, key: any) -> None:
         j = self.size
-        self.size += 1
-
-        # insertion sort
-        while j > 0 and self.keys[j] < self.keys[j - 1]:
-            self.keys[j], self.keys[j - 1] = self.keys[j - 1], self.keys[j]
+        while j > 0 and key < self.keys[j - 1]:
             j -= 1
+
+        if j < self.size and key == self.keys[j]:
+            raise ValueError('key already exists')
+
+        self.keys.insert(j, key)
+        self.size += 1
 
     def _insert_key_in_children(self, key : any) -> None:
         j = self._find_insert_index(key)
