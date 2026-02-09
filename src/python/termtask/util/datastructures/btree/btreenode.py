@@ -95,7 +95,7 @@ class BTreeNode:
             raise KeyError(key)
 
         self.children[i].delete(key)
-        if self.children[i].is_min_keys_violated():
+        if self.children[i]._is_min_keys_violated():
             self._rebalance(i)
 
     def _delete_key(self, key_index : int) -> None:
@@ -113,7 +113,7 @@ class BTreeNode:
         successor_node = self._find_successor_node(key_index)
         self.keys[key_index] = successor_node.keys[0]
         self.children[key_index + 1].delete(successor_node.keys[0])
-        if self.children[key_index + 1].is_min_keys_violated():
+        if self.children[key_index + 1]._is_min_keys_violated():
             self._rebalance(key_index + 1)
 
     def _find_successor_node(self, key_index : int) -> BTreeNode:
@@ -126,9 +126,9 @@ class BTreeNode:
     def _rebalance(self, child_index : int):
         has_left_child = child_index > 0
         has_right_child = child_index < self.size
-        if has_left_child and self.children[child_index - 1].can_lend_key():
+        if has_left_child and self.children[child_index - 1]._can_lend_key():
             self._borrow_from_left_sibling(child_index)
-        elif has_right_child and self.children[child_index + 1].can_lend_key():
+        elif has_right_child and self.children[child_index + 1]._can_lend_key():
             self._borrow_from_right_sibling(child_index)
         else:
             self._merge(child_index)

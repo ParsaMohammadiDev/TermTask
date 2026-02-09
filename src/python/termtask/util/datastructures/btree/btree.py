@@ -1,5 +1,6 @@
 from typing import Any
-from btreenode import BTreeNode
+
+from src.python.termtask.util.datastructures.btree.btreenode import BTreeNode
 
 class BTree:
     def __init__(self, order : int):
