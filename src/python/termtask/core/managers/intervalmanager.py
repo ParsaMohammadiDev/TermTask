@@ -7,3 +7,6 @@ class IntervalManager:
 
     def insert_task(self, task : Task):
         self.task_intervals.insert(task.start_time, task.end_time, task.task_id)
+
+    def delete_task(self, task : Task):
+        self.task_intervals.delete(task.start_time, task.end_time)
