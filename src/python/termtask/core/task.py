@@ -1,3 +1,6 @@
+from functools import total_ordering
+
+@total_ordering
 class Task:
     def __init__(self, task_id : int, start_time : int, end_time : int, value : int):
         self.task_id = task_id
@@ -9,3 +12,9 @@ class Task:
         self.start_time = start_time
         self.end_time = end_time
         self.value = value
+
+    def __eq__(self, other):
+        return self.task_id == other.task_id
+
+    def __lt__(self, other):
+        return self.task_id < other.task_id
