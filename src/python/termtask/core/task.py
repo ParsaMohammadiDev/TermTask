@@ -1,0 +1,11 @@
+class Task:
+    def __init__(self, task_id : int, start_time : int, end_time : int, value : int):
+        self.task_id = task_id
+        self.start_time = start_time
+        self.end_time = end_time
+        self.value = value
+
+    def update(self, start_time : int, end_time : int, value : int):
+        self.start_time = start_time
+        self.end_time = end_time
+        self.value = value
