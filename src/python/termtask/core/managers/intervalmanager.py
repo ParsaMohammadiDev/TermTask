@@ -10,3 +10,6 @@ class IntervalManager:
 
     def delete_task(self, task : Task):
         self.task_intervals.delete(task.start_time, task.end_time)
+
+    def get_overlaps(self, start_time : int, end_time : int) -> list[tuple[int, int, any]]:
+        return self.task_intervals.find_overlaps(start_time, end_time)
