@@ -42,6 +42,10 @@ class TaskManager:
         self.interval_manager.insert_task(new_task)
         return request
 
+    def query_task_id(self, task_id : int) -> Task:
+        key_task = self.tasks.search(task_id)
+        return key_task
+
     def _make_insert_request(self, task_id : int, start_time : int, end_time : int) -> InsertRequest:
         overlaps_list = self.interval_manager.get_overlaps(start_time, end_time)
         return InsertRequest(task_id, overlaps_list)
