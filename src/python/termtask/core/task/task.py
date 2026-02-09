@@ -13,6 +13,13 @@ class Task:
         self.end_time = end_time
         self.value = value
 
+    def __str__(self):
+        string = ''
+        string += f'Task id : {self.task_id}'
+        string += f'\nInterval : [{self.start_time}, {self.end_time}]'
+        string += f'\nValue : {self.value}'
+        return string
+
     def __eq__(self, other):
         return self.task_id == other.task_id
 
