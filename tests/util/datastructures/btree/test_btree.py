@@ -18,7 +18,7 @@ class TestBTree(unittest.TestCase):
             self.assertEqual(btree.search(key), key)
 
     def test_insert_causes_root_split(self):
-        btree = BTree(3)  # order 3: max 5 keys before split
+        btree = BTree(3)
         keys = [10, 20, 30, 40, 50, 60]
 
         for key in keys:
@@ -61,7 +61,7 @@ class TestBTree(unittest.TestCase):
         btree = BTree(3)
         btree.insert(10)
         btree.insert(20)
-        btree.insert(10)  # duplicate
+        btree.insert(10)
 
         self.assertEqual(btree.search(10), 10)
         self.assertEqual(btree.search(20), 20)
@@ -91,7 +91,6 @@ class TestBTree(unittest.TestCase):
         btree.delete(10)
         self.assertEqual(btree.search(10), -1)
 
-        # Other keys should still be present
         for key in [20, 30, 40, 50]:
             self.assertEqual(btree.search(key), key)
 
@@ -105,7 +104,6 @@ class TestBTree(unittest.TestCase):
         btree.delete(10)
         self.assertEqual(btree.search(10), -1)
 
-        # Verify other keys are still present
         for key in [k for k in keys if k != 10]:
             self.assertEqual(btree.search(key), key)
 
