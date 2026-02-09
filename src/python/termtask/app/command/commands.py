@@ -1,0 +1,43 @@
+from abc import ABC, abstractmethod
+
+from src.python.termtask.app.shell import TermTaskShell
+from src.python.termtask.core.managers.taskmanager import TaskManager
+from src.python.termtask.core.task.task import Task
+
+
+class Command(ABC):
+    @abstractmethod
+    def set_args(self, args : tuple):
+        pass
+
+    @abstractmethod
+    def execute(self):
+        pass
+
+class Exit(Command):
+    def set_args(self, args : tuple):
+        pass
+
+    def execute(self):
+        exit(0)
+
+class InsertTask(Command):
+    def __init__(self, task_manager : TaskManager, shell : TermTaskShell):
+        self.task_manager = task_manager
+        self.shell = shell
+        self.task_id = None
+        self.start_time = None
+        self.end_time = None
+        self.value = None
+
+    def set_args(self, args : tuple):
+        self.task_id = args[0]
+        self.start_time = args[1]
+        self.end_time = args[2]
+        self.value = args[3]
+
+    def execute(self):
+        task = Task(self.task_id, self.start_time, self.end_time, self.value)
+        request = self.task_manager.insert_task(task)
+        if request.has_overlap():
+            self.shell.print_overlaps(request)
