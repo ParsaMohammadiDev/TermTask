@@ -26,7 +26,9 @@ class CommandParser:
 
         command = self.COMMANDS[command_string]
         parser = self.PARSERS[command_string]
-        command.set_args(parser(tokens[1:]))
+        if parser:
+            command.set_args(parser(tokens[1:]))
+
         return command
 
     def _parse_insert_update_tokens(self, tokens : list[str]) -> tuple:
