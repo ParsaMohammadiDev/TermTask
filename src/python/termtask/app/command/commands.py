@@ -1,9 +1,7 @@
 from abc import ABC, abstractmethod
-
 from src.python.termtask.app.shell import TermTaskShell
 from src.python.termtask.core.managers.taskmanager import TaskManager
 from src.python.termtask.core.task.task import Task
-
 
 class Command(ABC):
     @abstractmethod

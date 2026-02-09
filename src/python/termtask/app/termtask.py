@@ -1,7 +1,6 @@
-from src.python.termtask.app.parser import CommandParser
+from src.python.termtask.app.command.parser import CommandParser
 from src.python.termtask.app.shell import TermTaskShell
 from src.python.termtask.core.managers.taskmanager import TaskManager
-
 
 class TermTask:
     def __init__(self):

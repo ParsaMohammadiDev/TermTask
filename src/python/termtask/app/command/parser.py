@@ -1,5 +1,4 @@
 from typing import Callable
-
 from src.python.termtask.app.command.commands import Exit, InsertTask, Command
 from src.python.termtask.app.shell import TermTaskShell
 from src.python.termtask.core.managers.taskmanager import TaskManager
