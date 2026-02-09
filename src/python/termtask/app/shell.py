@@ -2,14 +2,21 @@ import shlex
 from src.python.termtask.core.task.insertrequest import InsertRequest
 
 class TermTaskShell:
-    def __init__(self):
-        self.PROMPT_MESSAGE = "⟩ "
+    def __init__(self, version : str):
+        self.PROMPT_MESSAGE = "\n⟩ "
+        self.CLEAR_CONSOLE = '\033[2J\033[H'
         self.COLORS = {
             'RED' : '\033[31m',
             'BLUE' : '\033[94m',
             'YELLOW' : '\033[38;5;230m',
             'RESET' : '\033[0m'
         }
+        self.VERSION = version
+
+    def print_intro(self):
+        self._clear_console()
+        self.print_message(f'{self.COLORS['BLUE']}TermTask{self.COLORS["RESET"]}')
+        self.print_message(f'version {self.VERSION}', new_line = False)
 
     def print_task(self, task):
         self.print_message('\nTask Information :')
@@ -34,3 +41,6 @@ class TermTaskShell:
 
     def _read_line(self) -> str:
         return input(self.PROMPT_MESSAGE)
+
+    def _clear_console(self):
+        print(self.CLEAR_CONSOLE)
