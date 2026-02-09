@@ -1,4 +1,4 @@
-from intervaltreenode import IntervalTreeNode
+from src.python.termtask.util.datastructures.intervaltree.intervaltreenode import IntervalTreeNode
 
 class IntervalTree:
     def __init__(self):
@@ -87,7 +87,7 @@ class IntervalTree:
 
         # check if current node overlaps
         if self._has_overlap(root.low, root.high, low, high):
-            results.append((low, high, root.key))
+            results.append((root.low, root.high, root.key))
 
         # explore left tree
         if root.left_child and root.left_child.max >= low:
