@@ -1,4 +1,4 @@
-from src.python.termtask.core.task import Task
+from src.python.termtask.core.task.task import Task
 from src.python.termtask.util.datastructures.intervaltree.intervaltree import IntervalTree
 
 class IntervalManager:
