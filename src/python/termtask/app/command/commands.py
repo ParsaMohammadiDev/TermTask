@@ -60,3 +60,14 @@ class UpdateTask(Command):
         request = self.task_manager.update_task(new_task)
         if request.has_overlap():
             self.shell.print_overlaps(request)
+
+class DeleteTask(Command):
+    def __init__(self, task_manager : TaskManager):
+        self.task_manager = task_manager
+        self.task_id = None
+
+    def set_args(self, args: tuple):
+        self.task_id = args[0]
+
+    def execute(self):
+        self.task_manager.delete_task(self.task_id)
