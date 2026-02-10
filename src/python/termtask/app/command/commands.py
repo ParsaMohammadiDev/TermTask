@@ -39,3 +39,24 @@ class InsertTask(Command):
         request = self.task_manager.insert_task(task)
         if request.has_overlap():
             self.shell.print_overlaps(request)
+
+class UpdateTask(Command):
+    def __init__(self, task_manager : TaskManager, shell : TermTaskShell):
+        self.task_manager = task_manager
+        self.shell = shell
+        self.task_id = None
+        self.start_time = None
+        self.end_time = None
+        self.value = None
+
+    def set_args(self, args: tuple):
+        self.task_id = args[0]
+        self.start_time = args[1]
+        self.end_time = args[2]
+        self.value = args[3]
+
+    def execute(self):
+        new_task = Task(self.task_id, self.start_time, self.end_time, self.value)
+        request = self.task_manager.update_task(new_task)
+        if request.has_overlap():
+            self.shell.print_overlaps(request)
