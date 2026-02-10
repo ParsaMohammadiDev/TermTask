@@ -22,6 +22,9 @@ class BTreeNode:
         if j < self.size and key == self.keys[j]:
             raise ValueError('key already exists')
 
+        if j > 0 and key == self.keys[j - 1]:
+            raise ValueError('key already exists')
+
         self.keys.insert(j, key)
         self.size += 1
 
@@ -30,6 +33,9 @@ class BTreeNode:
         insert_child = self.children[j]
         if insert_child.is_full():
             self.split_child(j, insert_child)
+            if key == self.keys[j]:
+                raise ValueError('key already exists')
+
             if key > self.keys[j]:
                 j += 1
                 insert_child = self.children[j]

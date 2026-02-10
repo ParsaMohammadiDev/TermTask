@@ -8,6 +8,7 @@ class TaskManager:
     def __init__(self):
         self.BTREE_ORDER = 2
         self.KEY_ERROR = 'task not found'
+        self.EXISTING_TASK_ERROR = 'task already exists'
         self.tasks = BTree(2)
         self.interval_manager = IntervalManager()
         self.task_factory = TaskFactory()
@@ -18,7 +19,11 @@ class TaskManager:
         if request.has_overlap():
             return request
 
-        self.tasks.insert(task)
+        try:
+            self.tasks.insert(task)
+        except ValueError:
+            raise ValueError(self.EXISTING_TASK_ERROR)
+
         self.interval_manager.insert_task(task)
         return request
 
