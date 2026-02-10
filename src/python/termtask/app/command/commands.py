@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from src.python.termtask.app.shell import TermTaskShell
 from src.python.termtask.core.managers.taskmanager import TaskManager
-from src.python.termtask.core.task.task import Task
+from src.python.termtask.core.task.taskfactory import TaskFactory
 
 class Command(ABC):
     @abstractmethod
@@ -35,7 +35,7 @@ class InsertTask(Command):
         self.value = args[3]
 
     def execute(self):
-        task = Task(self.task_id, self.start_time, self.end_time, self.value)
+        task = TaskFactory.make_task(self.task_id, self.start_time, self.end_time, self.value)
         request = self.task_manager.insert_task(task)
         if request.has_overlap():
             self.shell.print_overlaps(request)
@@ -56,7 +56,7 @@ class UpdateTask(Command):
         self.value = args[3]
 
     def execute(self):
-        new_task = Task(self.task_id, self.start_time, self.end_time, self.value)
+        new_task = TaskFactory.make_task(self.task_id, self.start_time, self.end_time, self.value)
         request = self.task_manager.update_task(new_task)
         if request.has_overlap():
             self.shell.print_overlaps(request)
