@@ -7,6 +7,7 @@ from src.python.termtask.util.datastructures.btree.btree import BTree
 class TaskManager:
     def __init__(self):
         self.BTREE_ORDER = 2
+        self.KEY_ERROR = 'task not found'
         self.tasks = BTree(2)
         self.interval_manager = IntervalManager()
         self.task_factory = TaskFactory()
@@ -23,11 +24,17 @@ class TaskManager:
 
     def delete_task(self, task_id : int) -> None:
         key_task = self.tasks.search(self.task_factory.make_task(task_id))
+        if not key_task:
+            raise ValueError(self.KEY_ERROR)
+
         self.tasks.delete(key_task)
-        self.interval_manager.delete_task(task_id)
+        self.interval_manager.delete_task(key_task)
 
     def update_task(self, new_task : Task) -> InsertRequest:
         key_task = self.tasks.search(new_task)
+        if not key_task:
+            raise ValueError(self.KEY_ERROR)
+
         self.interval_manager.delete_task(key_task)
         request = self._make_insert_request(key_task.task_id, new_task.start_time, new_task.end_time)
         if request.has_overlap():
@@ -44,7 +51,11 @@ class TaskManager:
 
     def query_task_id(self, task_id : int) -> Task:
         key_task = TaskFactory.make_task(task_id)
-        return self.tasks.search(key_task)
+        task = self.tasks.search(key_task)
+        if not task:
+            raise ValueError(self.KEY_ERROR)
+
+        return task
 
     def _make_insert_request(self, task_id : int, start_time : int, end_time : int) -> InsertRequest:
         overlaps_list = self.interval_manager.get_overlaps(start_time, end_time)

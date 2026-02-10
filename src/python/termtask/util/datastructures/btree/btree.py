@@ -21,7 +21,7 @@ class BTree:
 
     def search(self, key : any) -> Any | None:
         node, key_index = self.root.search(key)
-        return -1 if node is None else node[key_index]
+        return None if node is None else node[key_index]
 
     def delete(self, key : any) -> None:
         self.root.delete(key)
