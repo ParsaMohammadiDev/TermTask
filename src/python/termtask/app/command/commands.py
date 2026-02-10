@@ -66,13 +66,13 @@ class DeleteTask(Command):
         self.task_manager = task_manager
         self.task_id = None
 
-    def set_args(self, args: tuple):
+    def set_args(self, args: list):
         self.task_id = args[0]
 
     def execute(self):
         self.task_manager.delete_task(self.task_id)
 
-class TaskQueryID(Command):
+class QueryTaskID(Command):
     def __init__(self, task_manager : TaskManager, shell : TermTaskShell):
         self.task_manager = task_manager
         self.shell = shell
