@@ -84,3 +84,18 @@ class QueryTaskID(Command):
     def execute(self):
         task = self.task_manager.query_task_id(self.task_id)
         self.shell.print_task(task)
+
+class QueryTaskSum(Command):
+    def __init__(self, task_manager : TaskManager, shell : TermTaskShell):
+        self.task_manager = task_manager
+        self.shell = shell
+        self.end_id = None
+        self.start_id = None
+
+    def set_args(self, args: tuple):
+        self.start_id = args[0]
+        self.end_id = args[1]
+
+    def execute(self):
+        result = self.task_manager.query_task_sum(self.start_id, self.end_id)
+        self.shell.print_message(str(result))
