@@ -20,6 +20,9 @@ class Task:
         string += f'\nValue : {self.value}'
         return string
 
+    def __repr__(self):
+        return str(self.task_id)
+
     def __eq__(self, other):
         return self.task_id == other.task_id
 
