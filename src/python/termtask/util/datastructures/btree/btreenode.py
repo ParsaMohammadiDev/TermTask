@@ -207,14 +207,13 @@ class BTreeNode:
         return self.keys[item]
 
     def __repr__(self) -> str:
-        def _build_tree_string(node, prefix="", is_last = True):
+        def _build_tree_string(node, prefix = '', is_last = True):
             keys_str = str(node.keys)
-            connector = "└── " if is_last else "├── "
-            result = prefix + connector + keys_str + "\n"
+            connector = '└── ' if is_last else '├── '
+            result = prefix + connector + keys_str + '\n'
 
             if not node.is_leaf and node.children:
-                # Determine the prefix for children
-                child_prefix = prefix + ("    " if is_last else "│   ")
+                child_prefix = prefix + ('    ' if is_last else '│   ')
 
                 for i, child in enumerate(node.children):
                     is_last_child = (i == len(node.children) - 1)
@@ -222,4 +221,4 @@ class BTreeNode:
 
             return result
 
-        return _build_tree_string(self, "", True).rstrip()
+        return _build_tree_string(self, '', True).rstrip()

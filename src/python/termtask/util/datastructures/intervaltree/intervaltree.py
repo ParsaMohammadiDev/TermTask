@@ -107,3 +107,11 @@ class IntervalTree:
 
     def __len__(self) -> int:
         return self.size
+
+    def __repr__(self) -> str:
+        if self.root is None:
+            return "IntervalTree(empty)"
+
+        result = f"IntervalTree(size = {self.size})\n"
+        result += repr(self.root)
+        return result

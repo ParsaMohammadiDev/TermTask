@@ -5,14 +5,13 @@ from src.python.termtask.core.task.taskfactory import TaskFactory
 from src.python.termtask.util.datastructures.btree.btree import BTree
 from src.python.termtask.util.datastructures.segmenttree.segmenttree import SegmentTree
 
-
 class TaskManager:
     def __init__(self):
         self.KEY_ERROR = 'task not found'
         self.EXISTING_TASK_ERROR = 'task already exists'
         self.BTREE_ORDER = 2
         self.MIN_ID = -10_000
-        self.MAX_ID = 100_000
+        self.MAX_ID = 10_000
         self.tasks = BTree(2)
         self.interval_manager = IntervalManager()
         self.range_sums = SegmentTree(self.MIN_ID, self.MAX_ID)
@@ -78,4 +77,6 @@ class TaskManager:
 
     def get_tree_string_repr(self) -> str:
         string = str(self.tasks)
+        string += f'\n\n{self.interval_manager.get_tree_string_repr()}'
+        string += f'\n\n{str(self.range_sums)}'
         return string

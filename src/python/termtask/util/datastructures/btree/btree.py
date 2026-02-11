@@ -33,18 +33,18 @@ class BTree:
 
     def __repr__(self) -> str:
         if len(self.root) == 0:
-            return f"BTree(order={self.order}, empty)"
+            return f'BTree(order = {self.order}, empty)'
 
-        result = f"BTree(order={self.order})\n"
-        result += str(self.root.keys) + "\n"
+        result = f'BTree(order = {self.order})\n'
+        result += str(self.root.keys) + '\n'
 
         if not self.root.is_leaf and self.root.children:
             for i, child in enumerate(self.root.children):
                 is_last = (i == len(self.root.children) - 1)
-                connector = "└── " if is_last else "├── "
-                prefix = "    " if is_last else "│   "
+                connector = '└── ' if is_last else '├── '
+                prefix = '    ' if is_last else '│   '
 
-                result += connector + str(child.keys) + "\n"
+                result += connector + str(child.keys) + '\n'
 
                 # Recursively add child's children
                 if not child.is_leaf and child.children:
@@ -53,13 +53,13 @@ class BTree:
         return result.rstrip()
 
     def _build_subtree(self, node, parent_prefix):
-        result = ""
+        result = ''
         for i, child in enumerate(node.children):
             is_last = (i == len(node.children) - 1)
-            connector = "└── " if is_last else "├── "
-            child_prefix = parent_prefix + ("    " if is_last else "│   ")
+            connector = '└── ' if is_last else '├── '
+            child_prefix = parent_prefix + ('    ' if is_last else '│   ')
 
-            result += parent_prefix + connector + str(child.keys) + "\n"
+            result += parent_prefix + connector + str(child.keys) + '\n'
 
             if not child.is_leaf and child.children:
                 result += self._build_subtree(child, child_prefix)

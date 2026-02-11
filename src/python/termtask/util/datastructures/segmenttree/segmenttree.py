@@ -37,7 +37,7 @@ class SegmentTree:
 
     def _update(self, node: SegmentTreeNode, task_id: int, delta: int) -> None:
         if node is None:
-            return
+            node = SegmentTreeNode(task_id, delta)
 
         # Update current node's sum
         node.sum += delta
@@ -88,3 +88,11 @@ class SegmentTree:
 
     def __len__(self) -> int:
         return len(self.values)
+
+    def __repr__(self) -> str:
+        if self.root is None or self.root.sum == 0:
+            return f'SegmentTree(empty)'
+
+        result = f'SegmentTree(tasks = {len(self.values)})\n'
+        result += repr(self.root)
+        return result
