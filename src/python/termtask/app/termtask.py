@@ -5,6 +5,7 @@ from src.python.termtask.core.managers.taskmanager import TaskManager
 class TermTask:
     def __init__(self):
         self.VERSION = '1.0'
+
         self.task_manager = TaskManager()
         self.shell = TermTaskShell(self.VERSION)
         self.parser = CommandParser(self.task_manager, self.shell)

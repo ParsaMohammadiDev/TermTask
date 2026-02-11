@@ -7,7 +7,7 @@ from src.python.termtask.util.datastructures.segmenttree.segmenttree import Segm
 
 
 class TaskManager:
-    def __init__(self, min_id : int, max_id : int):
+    def __init__(self):
         self.KEY_ERROR = 'task not found'
         self.EXISTING_TASK_ERROR = 'task already exists'
         self.BTREE_ORDER = 2
@@ -15,7 +15,7 @@ class TaskManager:
         self.MAX_ID = 100_000
         self.tasks = BTree(2)
         self.interval_manager = IntervalManager()
-        self.range_sums = SegmentTree(min_id, max_id)
+        self.range_sums = SegmentTree(self.MIN_ID, self.MAX_ID)
 
     def insert_task(self, task :Task) -> InsertRequest:
         overlaps_list = self.interval_manager.get_overlaps(task.start_time, task.end_time)
