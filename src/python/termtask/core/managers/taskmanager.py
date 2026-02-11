@@ -75,3 +75,7 @@ class TaskManager:
     def _make_insert_request(self, task_id : int, start_time : int, end_time : int) -> InsertRequest:
         overlaps_list = self.interval_manager.get_overlaps(start_time, end_time)
         return InsertRequest(task_id, overlaps_list)
+
+    def get_tree_string_repr(self) -> str:
+        string = str(self.tasks)
+        return string

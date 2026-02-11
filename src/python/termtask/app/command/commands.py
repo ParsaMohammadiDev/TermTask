@@ -99,3 +99,14 @@ class QueryTaskSum(Command):
     def execute(self):
         result = self.task_manager.query_task_sum(self.start_id, self.end_id)
         self.shell.print_message(str(result))
+
+class PrintTrees(Command):
+    def __init__(self, task_manager : TaskManager, shell : TermTaskShell):
+        self.task_manager = task_manager
+        self.shell = shell
+
+    def set_args(self, args: tuple):
+        pass
+
+    def execute(self):
+        self.shell.print_message(self.task_manager.get_tree_string_repr())

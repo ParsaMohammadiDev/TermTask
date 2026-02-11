@@ -1,6 +1,6 @@
 from typing import Callable
 from src.python.termtask.app.command.commands import Exit, InsertTask, Command, DeleteTask, UpdateTask, QueryTaskID, \
-    QueryTaskSum
+    QueryTaskSum, PrintTrees
 from src.python.termtask.app.shell import TermTaskShell
 from src.python.termtask.core.managers.taskmanager import TaskManager
 
@@ -13,6 +13,7 @@ class CommandParser:
             'updatetask' : UpdateTask(task_manager, shell),
             'querytaskid' : QueryTaskID(task_manager, shell),
             'querytasksum' : QueryTaskSum(task_manager, shell),
+            'printtrees' : PrintTrees(task_manager, shell),
         }
         self.PARSERS : dict[str, Callable] = {
             'exit' : None,
@@ -20,7 +21,8 @@ class CommandParser:
             'deletetask' : self._parse_task_id,
             'updatetask' : self._parse_task_data,
             'querytaskid' : self._parse_task_id,
-            'querytasksum' : self._parse_id_ranges
+            'querytasksum' : self._parse_id_ranges,
+            'printtrees' : None
         }
         self.ARGUMENT_ERROR = 'invalid arguments'
         self.CAST_ERROR = 'arguments must be integers'
