@@ -14,7 +14,7 @@ class TaskManager:
         self.MAX_ID = 10_000
         self.tasks = BTree(2)
         self.interval_manager = IntervalManager()
-        self.range_sums = SegmentTree(self.MIN_ID, self.MAX_ID)
+        self.range_sums = SegmentTree()
 
     def insert_task(self, task :Task) -> InsertRequest:
         overlaps_list = self.interval_manager.get_overlaps(task.start_time, task.end_time)
