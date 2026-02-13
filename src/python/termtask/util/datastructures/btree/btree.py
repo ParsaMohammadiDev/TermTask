@@ -31,6 +31,7 @@ class BTree:
     def _shrink_root(self):
         self.root = self.root.children[0]
 
+    # AI-Generated
     def __repr__(self) -> str:
         if len(self.root) == 0:
             return f'BTree(order = {self.order}, empty)'
@@ -52,6 +53,7 @@ class BTree:
 
         return result.rstrip()
 
+    # AI-Generated
     def _build_subtree(self, node, parent_prefix):
         result = ''
         for i, child in enumerate(node.children):

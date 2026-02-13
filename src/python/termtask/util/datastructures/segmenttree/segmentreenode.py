@@ -6,6 +6,7 @@ class SegmentTreeNode:
         self.right_child : SegmentTreeNode | None = None
         self.left_child : SegmentTreeNode | None= None
 
+    # AI-Generated
     def __repr__(self) -> str:
         def _build_tree_string(node, prefix='', is_left=None):
             if node is None or node.sum == 0:

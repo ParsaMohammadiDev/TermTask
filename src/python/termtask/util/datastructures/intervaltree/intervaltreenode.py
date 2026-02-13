@@ -14,6 +14,7 @@ class IntervalTreeNode:
         if self.right_child:
             self.max = max(self.max, self.right_child.max)
 
+    # AI-Generated
     def __repr__(self) -> str:
         def _build_tree_string(node, prefix='', is_left=None):
             if node is None:
